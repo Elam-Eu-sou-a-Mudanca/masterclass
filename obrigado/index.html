@@ -114,7 +114,13 @@ var OBRIGADO = {
   var data = ("0" + tb.getUTCDate()).slice(-2) + "/" + ("0" + (tb.getUTCMonth() + 1)).slice(-2);
   document.querySelectorAll("[data-data]").forEach(function (el) { el.textContent = data; });
 
-  try{(window.dataLayer=window.dataLayer||[]).push({event:"obrigado_view",pagina:"masterclass"});}catch(_){}
+  try{(window.dataLayer=window.dataLayer||[]).push({event:"obrigado_view",pagina:"masterclass",origem:qs.get("origem")||""});}catch(_){}
+  /* evento Lead do pixel da Meta: usa o pixel que o GTM carrega; dispara uma vez por sessão */
+  (function(){var tries=0;var iv=setInterval(function(){tries++;
+    if(window.fbq&&window.fbq.loaded!==false&&window.fbq.getState){clearInterval(iv);
+      try{if(!sessionStorage.getItem("lead_ok")){fbq("trackSingle","1045498094504538","Lead",{content_name:"A Virada"});sessionStorage.setItem("lead_ok","1");}}catch(_){fbq("trackSingle","1045498094504538","Lead",{content_name:"A Virada"});}
+    } else if(tries>40){clearInterval(iv);}
+  },250);})();
   /* link do WhatsApp com a mensagem pronta */
   var msg = OBRIGADO.mensagem.replace("{data}", data) + (OBRIGADO.incluirNome && nome ? ". Meu nome é " + nome + "." : "");
   var url = OBRIGADO.whatsapp ? "https://wa.me/" + OBRIGADO.whatsapp + "?text=" + encodeURIComponent(msg) : "";

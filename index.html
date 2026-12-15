@@ -256,7 +256,7 @@ var LP_CONFIG = {
     send.then(function(){
       var primeiro=payload.nome.split(/\s+/)[0];
       try{localStorage.setItem("lp_lead",JSON.stringify({nome:primeiro,t:Date.now()}));}catch(_){}
-      if(LP_CONFIG.obrigado){var u=new URLSearchParams(utm);u.set("nome",primeiro);location.href=LP_CONFIG.obrigado+(LP_CONFIG.obrigado.indexOf("?")<0?"?":"&")+u.toString();return;}
+      if(LP_CONFIG.obrigado){var u=new URLSearchParams(utm);u.set("nome",primeiro);u.set("origem",location.pathname);location.href=LP_CONFIG.obrigado+(LP_CONFIG.obrigado.indexOf("?")<0?"?":"&")+u.toString();return;}
       var okb=document.querySelector("[data-success]");f.hidden=true;okb.hidden=false;okb.focus();
     });
   });
