@@ -11,7 +11,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Falta só um passo: confirme sua inscrição</title>
+<title>Falta só um passo: entre no grupo da aula</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=DM+Sans:wght@400;500;700;800&amp;display=swap">
 <style>
@@ -48,25 +48,25 @@ footer{margin:8px -18px 0;background:#0B1530;color:#8A8FAA;font-size:12px;line-h
 <!-- End Google Tag Manager (noscript) -->
 <div class="wrap">
 
-  <div class="alerta" role="alert">ATENÇÃO! PARA CONCLUIR SUA INSCRIÇÃO, CONFIRME NO WHATSAPP ABAIXO.</div>
+  <div class="alerta" role="alert">ATENÇÃO! PARA CONCLUIR SUA INSCRIÇÃO, ENTRE NO GRUPO DO WHATSAPP ABAIXO.</div>
 
   <main class="card">
     <div class="ok" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
     <h1>Prontinho<span id="nome"></span>, <span class="gt">inscrição recebida!</span></h1>
-    <p>Em poucos segundos você vai para o WhatsApp. É só <strong>enviar a mensagem que aparece pronta</strong> para garantir sua vaga na aula de terça, <span data-data></span>.</p>
+    <p>Em poucos segundos você vai para o WhatsApp. É só tocar em <strong>Entrar no grupo</strong> para receber o link da aula de terça, <span data-data></span>.</p>
     <div class="count" id="count" aria-live="polite">5</div>
     <a class="btn" id="wa" href="#">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>
-      CONFIRMAR MINHA INSCRIÇÃO
+      ENTRAR NO GRUPO DA AULA
     </a>
-    <p class="mini">Toque no botão verde e envie a mensagem.</p>
+    <p class="mini">O link da aula e os avisos chegam só pelo grupo.</p>
   </main>
 
   <section class="passos">
     <h2 id="stt">Falta só um passo para garantir sua vaga.</h2>
-    <div class="passo"><span class="n">1</span><span>Toque no botão verde <strong>Confirmar minha inscrição</strong>.</span></div>
-    <div class="passo"><span class="n">2</span><span>No WhatsApp, <strong>envie a mensagem</strong> que já aparece escrita.</span></div>
-    <div class="passo"><span class="n">3</span><span>Você recebe o <strong>link do grupo</strong> da sua turma e todos os avisos da aula, sem perder nada.</span></div>
+    <div class="passo"><span class="n">1</span><span>Toque no botão verde <strong>Entrar no grupo da aula</strong>.</span></div>
+    <div class="passo"><span class="n">2</span><span>No WhatsApp, toque em <strong>Entrar no grupo</strong>.</span></div>
+    <div class="passo"><span class="n">3</span><span>Pronto: o <strong>link da aula</strong> e todos os avisos chegam por lá. Deixe as notificações do grupo ligadas.</span></div>
   </section>
 
   <section class="aula">
@@ -87,10 +87,8 @@ footer{margin:8px -18px 0;background:#0B1530;color:#8A8FAA;font-size:12px;line-h
 <script>
 /* ===== CONFIGURAÇÃO ===== */
 var OBRIGADO = {
-  whatsapp: "",   /* número da API oficial que recebe a confirmação, só dígitos com DDI. Ex.: "5511999999999" */
-  segundos: 5,    /* contagem antes de abrir o WhatsApp sozinho */
-  mensagem: "Quero participar da aula A Virada de terça, {data}", /* aceita {data} */
-  incluirNome: false, /* true = acrescenta "Meu nome é …" ao fim da mensagem */
+  link: "https://sndflw.com/i/webnarautomatico", /* link do SendFlow que leva ao grupo do WhatsApp */
+  segundos: 5,    /* contagem antes de abrir o grupo sozinho */
   primeiraAula: Date.UTC(2026, 11, 22, 22, 30) /* 22/12/2026, 19h30 de Brasília (em UTC) */
 };
 (function () {
@@ -102,7 +100,7 @@ var OBRIGADO = {
     nome = nome.charAt(0).toUpperCase() + nome.slice(1).toLowerCase();
     document.getElementById("nome").textContent = ", " + nome;
     document.getElementById("stt").textContent = nome + ", falta só um passo para garantir sua vaga.";
-    document.title = nome + ", falta só um passo: confirme sua inscrição";
+    document.title = nome + ", falta só um passo: entre no grupo da aula";
   }
 
   /* próxima terça às 19h30 (Brasília), nunca antes da primeira aula */
@@ -121,18 +119,19 @@ var OBRIGADO = {
       try{if(!sessionStorage.getItem("lead_ok")){fbq("trackSingle","1045498094504538","Lead",{content_name:"A Virada"});sessionStorage.setItem("lead_ok","1");}}catch(_){fbq("trackSingle","1045498094504538","Lead",{content_name:"A Virada"});}
     } else if(tries>40){clearInterval(iv);}
   },250);})();
-  /* link do WhatsApp com a mensagem pronta */
-  var msg = OBRIGADO.mensagem.replace("{data}", data) + (OBRIGADO.incluirNome && nome ? ". Meu nome é " + nome + "." : "");
-  var url = OBRIGADO.whatsapp ? "https://wa.me/" + OBRIGADO.whatsapp + "?text=" + encodeURIComponent(msg) : "";
+  /* link do grupo (SendFlow) */
+  var url = OBRIGADO.link || "";
   var a = document.getElementById("wa"), c = document.getElementById("count");
-  if (url) a.href = url; /* sem número configurado: o botão aparece, mas não abre nada (modo de aprovação) */
+  if (url) a.href = url;
 
   /* contagem e abertura automática */
   var s = OBRIGADO.segundos;
   c.textContent = s;
   var iv = setInterval(function () {
     s--; c.textContent = Math.max(s, 0);
-    if (s <= 0) { clearInterval(iv); if (url) location.href = url; }
+    if (s <= 0) { clearInterval(iv); if (!url) return;
+      try{ if(window.fbq && !sessionStorage.getItem("lead_ok")){ fbq("trackSingle","1045498094504538","Lead",{content_name:"A Virada"}); sessionStorage.setItem("lead_ok","1"); } }catch(_){}
+      setTimeout(function(){ location.href = url; }, 300); }
   }, 1000);
 })();
 </script>
