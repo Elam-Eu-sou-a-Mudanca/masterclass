@@ -142,7 +142,7 @@ button[disabled]{opacity:.6}
 </script>
 <a class="mcta" href="#f" aria-hidden="true" tabindex="-1">QUERO ASSISTIR À AULA</a>
 <script>
-var LP_CONFIG={obrigado:"/obrigado/",webhook:""};
+var LP_CONFIG={obrigado:"/obrigado/",webhook:"https://functions-api.clint.digital/endpoints/integration/webhook/fbfc0d35-b7d1-45e1-b994-293fcf8f850e"};
 (function(){
   window.LP_EVENTO="";
   /* formulário */
@@ -164,7 +164,14 @@ var LP_CONFIG={obrigado:"/obrigado/",webhook:""};
     var btn=f.querySelector("button[type=submit]");btn.disabled=true;btn.textContent="Enviando…";
     try{(window.dataLayer=window.dataLayer||[]).push({event:"generate_lead",lead:{name:nome.value.trim(),phone:ddi.value+d},pagina:"masterclass-v2"});}catch(_){}
     var payload=Object.assign({nome:nome.value.trim(),whatsapp:ddi.value+d,pagina:location.pathname,evento:window.LP_EVENTO,data:new Date().toISOString()},utm);
-    var send=LP_CONFIG.webhook?fetch(LP_CONFIG.webhook,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),keepalive:true}).catch(function(){}):Promise.resolve();
+    /* data da próxima aula (terça 19h30, nunca antes de 22/12/2026) */
+    var _o=3*3600e3,_n=Date.now(),_b=new Date(_n-_o),_t=Date.UTC(_b.getUTCFullYear(),_b.getUTCMonth(),_b.getUTCDate()+((2-_b.getUTCDay()+7)%7),19,30)+_o;if(_t<=_n)_t+=7*864e5;if(_t<Date.UTC(2026,11,22,22,30))_t=Date.UTC(2026,11,22,22,30);var _tb=new Date(_t-_o);
+    var lead={name:payload.nome,phone:"+"+payload.whatsapp,whatsapp:payload.whatsapp,
+      utm_source:utm.utm_source||"",utm_medium:utm.utm_medium||"",utm_campaign:utm.utm_campaign||"",utm_content:utm.utm_content||"",utm_term:utm.utm_term||"",
+      fbclid:utm.fbclid||"",pagina:location.pathname,origem:"masterclass",
+      data_aula:("0"+_tb.getUTCDate()).slice(-2)+"/"+("0"+(_tb.getUTCMonth()+1)).slice(-2)+"/"+_tb.getUTCFullYear()+" 19:30",cadastro:new Date().toISOString()};
+    /* Clint: envio simples (text/plain), porque o endereço dela não libera CORS para JSON */
+    var send=LP_CONFIG.webhook?Promise.race([fetch(LP_CONFIG.webhook,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(lead),keepalive:true}).catch(function(){}),new Promise(function(r){setTimeout(r,2500);})]):Promise.resolve();
     send.then(function(){
       var primeiro=payload.nome.split(/\s+/)[0];
       try{localStorage.setItem("lp_lead",JSON.stringify({nome:primeiro,t:Date.now()}));}catch(_){}
