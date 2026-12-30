@@ -2,13 +2,13 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<!-- Teste A/B da página: sorteio 50/50, guardado em cookie por 30 dias. ?v=a ou ?v=b força a versão (prévia, não conta no relatório) -->
+<!-- Teste A/B da página: sorteio 50/50, guardado em cookie por 30 dias. ?v=a ou ?v=b força a versão (prévia, não conta no relatório). ?pg=a ou ?pg=b fixa a versão para anúncios e conta no relatório -->
 <script>
 (function(){
   var v="a",forced=false;
   try{
-    var m=location.search.match(/[?&]v=(a|b)(&|$)/), c=document.cookie.match(/(?:^|; )lp_ab=(a|b)/);
-    if(m){v=m[1];forced=true;}else if(c){v=c[1];}else{v=Math.random()<0.5?"a":"b";document.cookie="lp_ab="+v+";path=/;max-age=2592000;SameSite=Lax";}
+    var m=location.search.match(/[?&]v=(a|b)(&|$)/), p=location.search.match(/[?&]pg=(a|b)(&|$)/), c=document.cookie.match(/(?:^|; )lp_ab=(a|b)/);
+    if(m){v=m[1];forced=true;}else if(p){v=p[1];}else if(c){v=c[1];}else{v=Math.random()<0.5?"a":"b";document.cookie="lp_ab="+v+";path=/;max-age=2592000;SameSite=Lax";}
   }catch(e){}
   window.LP_V=v;window.LP_PREVIEW=forced;
   document.documentElement.setAttribute("data-v",v);
